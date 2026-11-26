@@ -1,0 +1,239 @@
+/* Global Reset & Box Model */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: #2d3748;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+}
+
+/* Main Form Card Container */
+.form-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 780px;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Header Banner with Gradient */
+.form-header {
+  background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  padding: 30px 35px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 1.85rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.form-header p {
+  font-size: 0.95rem;
+  color: #cbd5e0;
+}
+
+/* Form Body & Fieldsets */
+.feedback-form {
+  padding: 30px 35px;
+}
+
+.form-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background-color: #f8fafc;
+}
+
+.form-section legend {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1e3c72;
+  padding: 0 10px;
+}
+
+/* CSS Grid for 2-Column Responsive Inputs */
+.grid-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.grid-group .input-box {
+  margin-bottom: 0;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.required {
+  color: #e53e3e;
+}
+
+/* Inputs, Select, and Textarea Styling */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2a5298;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+}
+
+/* Visual Validation Feedback */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #e53e3e;
+}
+
+/* Flexbox for Radio Cards */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.option-card {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.option-card:hover {
+  border-color: #2a5298;
+  background-color: #ebf4ff;
+}
+
+/* Range Slider Styling */
+.range-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ffffff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: #2a5298;
+  cursor: pointer;
+}
+
+output {
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #2a5298;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Flexbox for Checkboxes */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  font-size: 0.9rem;
+  padding: 6px 0;
+}
+
+/* Buttons Container (Flexbox) */
+.button-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn {
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #ffffff;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(30, 60, 114, 0.35);
+}
+
+.btn-reset {
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.btn-reset:hover {
+  background-color: #cbd5e1;
+  transform: translateY(-2px);
+}

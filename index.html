@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Feedback Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="form-container">
+    <header class="form-header">
+      <h1>Employee Feedback Form</h1>
+      <p>Help us improve our workplace culture, tools, and environment.</p>
+    </header>
+
+    <form action="#" method="POST" class="feedback-form">
+      
+      <!-- Employee Details Section (CSS Grid Layout) -->
+      <fieldset class="form-section">
+        <legend>Employee Details</legend>
+        
+        <div class="grid-group">
+          <div class="input-box">
+            <label for="emp-name">Full Name (Optional)</label>
+            <input type="text" id="emp-name" name="empName" placeholder="e.g., Ananya Sharma" minlength="2" maxlength="50">
+          </div>
+
+          <div class="input-box">
+            <label for="emp-id">Employee ID <span class="required">*</span></label>
+            <input type="text" id="emp-id" name="empId" placeholder="e.g., EMP-1042" pattern="[A-Za-z0-9\-]{3,15}" title="3 to 15 alphanumeric characters or hyphens" required>
+          </div>
+
+          <div class="input-box">
+            <label for="emp-email">Work Email <span class="required">*</span></label>
+            <input type="email" id="emp-email" name="empEmail" placeholder="name@company.com" required>
+          </div>
+
+          <div class="input-box">
+            <label for="department">Department <span class="required">*</span></label>
+            <select id="department" name="department" required>
+              <option value="" disabled selected>Select your department</option>
+              <option value="engineering">Engineering & IT</option>
+              <option value="hr">Human Resources</option>
+              <option value="marketing">Marketing & Sales</option>
+              <option value="finance">Finance & Operations</option>
+              <option value="design">Product & Design</option>
+            </select>
+          </div>
+
+          <div class="input-box">
+            <label for="review-date">Date of Submission <span class="required">*</span></label>
+            <input type="date" id="review-date" name="reviewDate" required>
+          </div>
+
+          <div class="input-box">
+            <label for="tenure">Years at Company</label>
+            <input type="number" id="tenure" name="tenure" min="0" max="50" step="0.5" placeholder="e.g., 2.5">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Workplace Satisfaction Section (Flexbox Layout) -->
+      <fieldset class="form-section">
+        <legend>Workplace Experience</legend>
+
+        <div class="input-box">
+          <label>Overall Job Satisfaction <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="option-card">
+              <input type="radio" name="satisfaction" value="very-satisfied" required>
+              <span>Very Satisfied</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="satisfaction" value="satisfied">
+              <span>Satisfied</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="satisfaction" value="neutral">
+              <span>Neutral</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="satisfaction" value="dissatisfied">
+              <span>Dissatisfied</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-box">
+          <label for="work-life">Work-Life Balance Rating (1 = Poor, 10 = Excellent)</label>
+          <div class="range-wrapper">
+            <input type="range" id="work-life" name="workLife" min="1" max="10" value="7" oninput="rangeVal.value = this.value">
+            <output id="rangeVal">7</output>
+          </div>
+        </div>
+
+        <div class="input-box">
+          <label>Areas Needing Improvement (Select all that apply)</label>
+          <div class="checkbox-group">
+            <label class="check-item">
+              <input type="checkbox" name="improve" value="communication"> Team Communication
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="improve" value="tools"> Software & Hardware Tools
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="improve" value="management"> Leadership Support
+            </label>
+            <label class="check-item">
+              <input type="checkbox" name="improve" value="growth"> Career Growth & Training
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Open-Ended Feedback Section -->
+      <fieldset class="form-section">
+        <legend>Detailed Comments</legend>
+
+        <div class="input-box">
+          <label for="comments">Suggestions or Concerns <span class="required">*</span></label>
+          <textarea id="comments" name="comments" rows="4" minlength="10" maxlength="500" placeholder="Share your honest thoughts here (minimum 10 characters)..." required></textarea>
+        </div>
+
+        <div class="input-box">
+          <label for="attachment">Attach Supporting Document (Optional - PDF/PNG/JPG)</label>
+          <input type="file" id="attachment" name="attachment" accept=".pdf,.png,.jpg,.jpeg">
+        </div>
+      </fieldset>
+
+      <!-- Action Buttons (Flexbox) -->
+      <div class="button-group">
+        <button type="reset" class="btn btn-reset">Reset Form</button>
+        <button type="submit" class="btn btn-submit">Submit Feedback</button>
+      </div>
+
+    </form>
+  </main>
+
+</body>
+</html>
